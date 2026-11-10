@@ -6,5 +6,5 @@ end
 
 nmap("<Leader>cf", "[c]ode [f]ormat (Terraform)", function()
   vim.cmd.update()
-  vim.cmd("!terraform fmt %")
+  vim.cmd("!tofu fmt %")
 end)
