@@ -6,7 +6,7 @@ use ./common.nu
 # Create a UEFI bootable NixOS USB installation media and a data partition in the remaining space
 export def main [
     device: path # Path to the USB device
-    --flake: string = $common.REPO_ROOT # Flake containing the NixOS configuration to build
+    --flake: string # Flake containing the NixOS configuration to build (default: `$env.CONFIG_REPO_ROOT`)
     --attr (-A): string = "bootstrap" # Flake output attribute containing the NixOS configuration
     --iso-image-path: path # Path to a NixOS CD installation ISO (overrides `--flake` and `--attr`)
     --data-fs-type: string = "ext4" # Filesystem created in the extra data partition
@@ -18,6 +18,7 @@ export def main [
         data_fs_type: (metadata $data_fs_type).span,
         data_fs_label: (metadata $data_fs_label).span,
     }
+    let flake = if $flake != null { $flake } else { $env.CONFIG_REPO_ROOT }
 
     validate_data_fs $data_fs_type $data_fs_label $spans
     common validate_device $device $spans.device

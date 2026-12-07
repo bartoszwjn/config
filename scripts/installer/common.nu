@@ -2,8 +2,6 @@ use std/assert
 
 use ../common.nu [run_cmd run_sudo]
 
-export const REPO_ROOT = path self "../.."
-
 export def validate_device [device: path, span: record]: nothing -> nothing {
     assert ($device =~ "^/dev/sd[a-z]$") "Invalid device path" --error-label {
         text: "Expected device path to match '/dev/sd[a-z]'",
@@ -121,6 +119,6 @@ def with_cleanup [cleanup: closure, f: closure]: nothing -> any {
         [false $err]
     } finally {|res|
         do $cleanup
-        if $res.0 { $res.1 } else { error make $res.1 }
+        if $res.0 { return $res.1 } else { error make $res.1 }
     }
 }
